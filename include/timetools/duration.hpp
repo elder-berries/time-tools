@@ -34,7 +34,7 @@ namespace timetools {
 
     public:
         [[nodiscard]]
-        constexpr Duration() noexcept = default();
+        constexpr Duration() noexcept = default;
 
         [[nodiscard]]
         static constexpr Duration ZERO() noexcept {
