@@ -1,23 +1,35 @@
 #pragma once
 
 
+#include <utility>
 #include "timetools/typeutils.hpp"
 
 
 namespace timetools {
-    static constexpr u32 MILLIS_PER_SECOND {1'000};
-    static constexpr u32 NANOS_PER_SECOND {1'000'000'000};
-    static constexpr u32 NANOS_PER_MILLISECOND {1'000'000};
-    static constexpr u32 NANOS_PER_MICROSECOND {1'000};
+    inline constexpr u32 MILLIS_PER_SECOND {1'000};
+    inline constexpr u32 MICROS_PER_MILLISECOND {1'000};
+    inline constexpr u32 NANOS_PER_MICROSECOND {1'000};
 
-    template <typename Uint>
-    using PairOfUints = std::pair<Uint, Uint>;
+    inline constexpr u32 MICROS_PER_SECOND {
+        MILLIS_PER_SECOND * MICROS_PER_MILLISECOND
+    };
 
-    template <typename Uint>
-    constexpr auto divmod = [](Uint a, Uint b) noexcept
-        -> PairOfUints
+    inline constexpr u32 NANOS_PER_MILLISECOND {
+        MICROS_PER_MILLISECOND * NANOS_PER_MICROSECOND
+    };
+
+    inline constexpr u32 NANOS_PER_SECOND {
+        MICROS_PER_SECOND * NANOS_PER_MICROSECOND
+    };   
+
+    template <typename _>
+    using Pair = std::pair<_, _>;
+
+    template <typename _>
+    constexpr auto divmod = [](_ a, _ b) noexcept
+        -> Pair<_>
     {
-        return PairOfUints {
+        return Pair<_> {
             a / b,
             a % b
         };
@@ -33,7 +45,6 @@ namespace timetools {
             : seconds(seconds_), nanoseconds(nanoseconds_) {}
 
     public:
-        [[nodiscard]]
         constexpr Duration() noexcept = default;
 
         [[nodiscard]]
@@ -63,8 +74,8 @@ namespace timetools {
         static constexpr auto from_milliseconds(u64 millis) noexcept
                                                         -> Duration
         {
-            const auto [secs, millisrem] = divmod(millis, MILLIS_PER_SECOND);
-            const auto nanos = static_cast<u32>(millisrem) * NANOS_PER_MILLISECOND;
+            const auto [secs, rem] = divmod(millis, MILLIS_PER_SECOND);
+            const auto nanos = static_cast<u32>(rem) * NANOS_PER_MILLISECOND;
 
             return Duration {
                 secs,
