@@ -61,20 +61,20 @@ namespace timetools {
         }
 
         [[nodiscard]]
-        static constexpr auto from_seconds(u64 secs) noexcept
+        static constexpr auto from_seconds(u64 totalsecs) noexcept
                                                  -> Duration
         {
             return Duration {
-                secs,
+                totalsecs,
                 0
             };
         }
 
         [[nodiscard]]
-        static constexpr auto from_milliseconds(u64 millis) noexcept
+        static constexpr auto from_milliseconds(u64 totalmillis) noexcept
                                                         -> Duration
         {
-            const auto [secs, rem] = divmod(millis, MILLIS_PER_SECOND);
+            const auto [secs, rem] = divmod(totalmillis, MILLIS_PER_SECOND);
             const auto nanos = static_cast<u32>(rem) * NANOS_PER_MILLISECOND;
 
             return Duration {
@@ -82,6 +82,32 @@ namespace timetools {
                 nanos
             };
         }       
+
+        [[nodiscard]]
+        static constexpr auto from_microseconds(u64 totalmicros) noexcept
+                                                        -> Duration
+        {
+            const auto [secs, rem] = divmod(totalmicros, MICROS_PER_SECOND);
+            const auto nanos = static_cast<u32>(rem) * NANOS_PER_MICROSECOND;
+
+            return Duration {
+                secs,
+                nanos
+            };
+        }
+
+        [[nodiscard]]
+        static constexpr auto from_nanoseconds(u64 totalnanos) noexcept
+                                                     -> Duration
+        {
+            const auto [secs, rem] = divmod(totalnanos, NANOS_PER_SECOND);
+            const auto nanos = static_cast<u32>(rem);
+
+            return Duration {
+                secs,
+                nanos
+            };
+        }
 
         [[nodiscard]]
         constexpr bool is_zero() const noexcept {
