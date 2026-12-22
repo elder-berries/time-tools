@@ -41,15 +41,27 @@ namespace timetools {
         // Amount of nanoseconds held.
         u32 nanoseconds;
 
-        explicit constexpr Duration(u64 seconds_, u32 nanoseconds_) noexcept
-            : seconds(seconds_), nanoseconds(nanoseconds_) {}
-
     public:
+        explicit constexpr Duration(u64 totalsecs, u32 totalnanos) noexcept {
+            const auto [moresecs, rem] = divmod(totalnanos, NANOS_PER_SECOND);
+            const auto nanos = static_cast<u32>(rem); 
+
+            return Duration {
+                totalsecs + moresecs,
+                nanos
+            };
+        }
+
         constexpr Duration() noexcept = default;
 
         [[nodiscard]]
         static constexpr Duration ZERO() noexcept {
             return Duration {};
+        }
+
+        [[nodiscard]]
+        static constexpr Duration MIN() noexcept {
+            return ZERO();
         }
 
         [[nodiscard]]
@@ -72,7 +84,7 @@ namespace timetools {
 
         [[nodiscard]]
         static constexpr auto from_milliseconds(u64 totalmillis) noexcept
-                                                        -> Duration
+                                                            -> Duration
         {
             const auto [secs, rem] = divmod(totalmillis, MILLIS_PER_SECOND);
             const auto nanos = static_cast<u32>(rem) * NANOS_PER_MILLISECOND;
