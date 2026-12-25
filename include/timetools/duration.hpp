@@ -9,24 +9,16 @@ namespace timetools {
     inline constexpr u32 MILLIS_PER_SECOND {1'000};
     inline constexpr u32 MICROS_PER_MILLISECOND {1'000};
     inline constexpr u32 NANOS_PER_MICROSECOND {1'000};
-
-    inline constexpr u32 MICROS_PER_SECOND {
-        MILLIS_PER_SECOND * MICROS_PER_MILLISECOND
-    };
-
-    inline constexpr u32 NANOS_PER_MILLISECOND {
-        MICROS_PER_MILLISECOND * NANOS_PER_MICROSECOND
-    };
-
-    inline constexpr u32 NANOS_PER_SECOND {
-        MICROS_PER_SECOND * NANOS_PER_MICROSECOND
-    };   
+    inline constexpr u32 MICROS_PER_SECOND {1'000'000};;
+    inline constexpr u32 NANOS_PER_MILLISECOND {1'000'000};
+    inline constexpr u32 NANOS_PER_SECOND {1'000'000'000};   
 
     template <typename _>
     using Pair = std::pair<_, _>;
 
     template <typename _>
-    constexpr auto divmod = [](_ a, _ b) noexcept
+    [[nodiscard]]
+    constexpr auto divmod(_ a, _ b) noexcept
         -> Pair<_>
     {
         return Pair<_> {
